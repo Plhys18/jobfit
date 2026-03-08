@@ -8,11 +8,16 @@
     "jobfit-api"
   ],
   "scripts": {
+    "setup": "bash setup.sh",
     "dev": "concurrently \"npm run dev:api\" \"npm run dev:app\"",
     "dev:app": "npm run dev --workspace=jobfit-app",
     "dev:api": "npm run dev --workspace=jobfit-api",
     "build": "npm run build --workspace=jobfit-app && npm run build --workspace=jobfit-api",
-    "lint": "npm run lint --workspace=jobfit-app && npm run lint --workspace=jobfit-api"
+    "lint": "npm run lint --workspace=jobfit-app && npm run lint --workspace=jobfit-api",
+    "db:start": "npx supabase start",
+    "db:stop": "npx supabase stop",
+    "db:reset": "PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -f database/schema.sql",
+    "db:studio": "open http://localhost:54323"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
