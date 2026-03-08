@@ -9,7 +9,7 @@ export type ApplicationStatus =
   | 'rejected'
   | 'withdrawn';
 
-export type LLMProvider = 'claude' | 'openai';
+export type LLMProvider = 'claude' | 'openai' | 'groq';
 
 export type RemoteType = 'fully_remote' | 'hybrid' | 'on_site';
 

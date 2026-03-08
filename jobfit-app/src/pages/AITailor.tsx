@@ -102,7 +102,7 @@ export function AITailor() {
           <div className="bg-white rounded-xl border border-gray-200 p-5">
             <label className="block text-sm font-medium text-gray-700 mb-3">AI Provider</label>
             <div className="flex gap-3">
-              {(['claude', 'openai'] as LLMProvider[]).map((provider) => (
+              {(['groq', 'claude', 'openai'] as LLMProvider[]).map((provider) => (
                 <button
                   key={provider}
                   onClick={() => setProvider(provider)}
@@ -112,7 +112,7 @@ export function AITailor() {
                       : 'border-gray-200 text-gray-600 hover:border-gray-300'
                   }`}
                 >
-                  {provider === 'claude' ? 'Claude' : 'OpenAI'}
+                  {provider === 'claude' ? 'Claude' : provider === 'groq' ? 'Groq' : 'OpenAI'}
                 </button>
               ))}
             </div>

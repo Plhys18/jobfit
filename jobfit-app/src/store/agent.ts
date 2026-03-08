@@ -35,7 +35,7 @@ const initialState = {
   fitResult: null,
   tailoringResult: null,
   coverLetterResult: null,
-  selectedProvider: 'claude' as LLMProvider,
+  selectedProvider: 'groq' as LLMProvider,
   error: null,
 };
 

@@ -1,6 +1,3 @@
-[project]
-id = "jobfit-local"
-
 [api]
 enabled = true
 port = 54321

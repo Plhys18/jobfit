@@ -10,7 +10,8 @@ import { supabaseAdmin } from '../../middleware/auth.js';
 
 export const aiRoutes = Router();
 
-const providerSchema = z.enum(['claude', 'openai']);
+const DEFAULT_PROVIDER = (process.env.LLM_PROVIDER || 'groq') as 'claude' | 'openai' | 'groq';
+const providerSchema = z.enum(['claude', 'openai', 'groq']);
 
 // Helper to get resume text
 async function getResumeText(userId: string, resumeId?: string): Promise<string | null> {
@@ -41,7 +42,7 @@ const fitSchema = z.object({
   job_id: z.string().uuid().optional(),
   resume_id: z.string().uuid().optional(),
   resume_text: z.string().optional(),
-  provider: providerSchema.default('claude'),
+  provider: providerSchema.default(DEFAULT_PROVIDER),
 });
 
 aiRoutes.post('/analyze-fit', async (req: Request, res: Response) => {
@@ -84,7 +85,7 @@ const tailorSchema = z.object({
   job_id: z.string().uuid().optional(),
   resume_id: z.string().uuid().optional(),
   resume_text: z.string().optional(),
-  provider: providerSchema.default('claude'),
+  provider: providerSchema.default(DEFAULT_PROVIDER),
 });
 
 aiRoutes.post('/tailor-resume', async (req: Request, res: Response) => {
@@ -129,7 +130,7 @@ const coverLetterSchema = z.object({
   company: z.string().min(1),
   job_title: z.string().min(1),
   tone: z.enum(['professional', 'enthusiastic', 'casual']).default('professional'),
-  provider: providerSchema.default('claude'),
+  provider: providerSchema.default(DEFAULT_PROVIDER),
 });
 
 aiRoutes.post('/generate-cover-letter', async (req: Request, res: Response) => {
@@ -174,7 +175,7 @@ const streamSchema = z.object({
   job_id: z.string().uuid().optional(),
   resume_id: z.string().uuid().optional(),
   resume_text: z.string().optional(),
-  provider: providerSchema.default('claude'),
+  provider: providerSchema.default(DEFAULT_PROVIDER),
   company: z.string().optional(),
   job_title: z.string().optional(),
   tone: z.enum(['professional', 'enthusiastic', 'casual']).default('professional'),

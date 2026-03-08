@@ -6,8 +6,8 @@ export class OpenAIProvider implements LLMProvider {
   modelId: string;
   private client: OpenAI;
 
-  constructor(apiKey: string, model?: string) {
-    this.client = new OpenAI({ apiKey });
+  constructor(apiKey: string, model?: string, baseURL?: string) {
+    this.client = new OpenAI({ apiKey, ...(baseURL ? { baseURL } : {}) });
     this.modelId = model || 'gpt-4o';
   }
 

@@ -80,7 +80,7 @@ export function Settings() {
           Choose the default AI provider for analysis. You can override this per-analysis in the AI Tailor page.
         </p>
         <div className="flex gap-3">
-          {(['claude', 'openai'] as LLMProvider[]).map((provider) => (
+          {(['groq', 'claude', 'openai'] as LLMProvider[]).map((provider) => (
             <button
               key={provider}
               onClick={() => setProvider(provider)}
@@ -90,9 +90,15 @@ export function Settings() {
                   : 'border-gray-200 text-gray-600 hover:border-gray-300'
               }`}
             >
-              <div className="font-semibold">{provider === 'claude' ? 'Claude' : 'OpenAI'}</div>
+              <div className="font-semibold">
+                {provider === 'claude' ? 'Claude' : provider === 'groq' ? 'Groq' : 'OpenAI'}
+              </div>
               <div className="text-xs text-gray-400 mt-0.5">
-                {provider === 'claude' ? 'claude-sonnet-4-20250514' : 'gpt-4o'}
+                {provider === 'claude'
+                  ? 'claude-sonnet-4-20250514'
+                  : provider === 'groq'
+                    ? 'llama-3.3-70b-versatile'
+                    : 'gpt-4o'}
               </div>
             </button>
           ))}
@@ -108,7 +114,11 @@ export function Settings() {
         <p className="text-sm text-gray-500">
           API keys are configured server-side in environment variables for security. Contact your admin to update keys.
         </p>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-3 gap-4">
+          <div className="p-3 bg-gray-50 rounded-lg">
+            <p className="text-xs font-medium text-gray-500">Groq</p>
+            <p className="text-sm text-gray-700 font-mono mt-1">gsk_•••••••</p>
+          </div>
           <div className="p-3 bg-gray-50 rounded-lg">
             <p className="text-xs font-medium text-gray-500">Anthropic</p>
             <p className="text-sm text-gray-700 font-mono mt-1">sk-ant-•••••••</p>
