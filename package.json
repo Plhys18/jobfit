@@ -1,0 +1,20 @@
+{
+  "name": "jobfit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered job application tracker and resume auto-tailor",
+  "workspaces": [
+    "jobfit-app",
+    "jobfit-api"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:app\"",
+    "dev:app": "npm run dev --workspace=jobfit-app",
+    "dev:api": "npm run dev --workspace=jobfit-api",
+    "build": "npm run build --workspace=jobfit-app && npm run build --workspace=jobfit-api",
+    "lint": "npm run lint --workspace=jobfit-app && npm run lint --workspace=jobfit-api"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
