@@ -22,9 +22,12 @@ CREATE TABLE IF NOT EXISTS profiles (
 
 -- Auto-create profile on user signup
 CREATE OR REPLACE FUNCTION handle_new_user()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER SET search_path = public
+AS $$
 BEGIN
-  INSERT INTO profiles (id, full_name, email)
+  INSERT INTO public.profiles (id, full_name, email)
   VALUES (
     NEW.id,
     NEW.raw_user_meta_data->>'full_name',
@@ -32,7 +35,7 @@ BEGIN
   );
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created

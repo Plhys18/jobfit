@@ -1,7 +1,49 @@
 import { Router, Request, Response } from 'express';
+import OpenAI from 'openai';
 import { supabaseAdmin } from '../../middleware/auth.js';
 
+const groq = new OpenAI({
+  apiKey: process.env.GROQ_API_KEY,
+  baseURL: 'https://api.groq.com/openai/v1',
+});
+
 export const resumesRoutes = Router();
+
+// POST /api/resumes/extract-image
+resumesRoutes.post('/extract-image', async (req: Request, res: Response) => {
+  try {
+    const { base64, mimeType } = req.body as { base64: string; mimeType: string };
+    if (!base64 || !mimeType) {
+      res.status(400).json({ error: 'Missing base64 or mimeType' });
+      return;
+    }
+
+    const response = await groq.chat.completions.create({
+      model: 'llama-3.2-11b-vision-preview',
+      messages: [
+        {
+          role: 'user',
+          content: [
+            {
+              type: 'image_url',
+              image_url: { url: `data:${mimeType};base64,${base64}` },
+            },
+            {
+              type: 'text',
+              text: 'Extract all text from this resume image. Output only the extracted text, preserving the structure as much as possible. No commentary.',
+            },
+          ],
+        },
+      ],
+      max_tokens: 4096,
+    });
+
+    const text = response.choices[0]?.message?.content || '';
+    res.json({ text });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to extract text from image', details: (err as Error).message });
+  }
+});
 
 // GET /api/resumes
 resumesRoutes.get('/', async (req: Request, res: Response) => {
